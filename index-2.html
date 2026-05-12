@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Via Divina — Daily Catholic Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --parchment: #EDE5D4;
+    --gold: #B8941F;
+    --gold-light: #D4AF55;
+    --gold-pale: #F0E4B8;
+    --umber: #5C3D1E;
+    --umber-light: #8B6340;
+    --ink: #2A1F14;
+    --mist: #C9BEA8;
+    --sage: #6B7C5E;
+    --burgundy: #6B2737;
+    --sky-blue: #5B7FA6;
+    --dark-bg: #1A1410;
+    --dark-card: #241C14;
+    --dark-border: #3A2E20;
+    --dark-text: #E8DCC8;
+    --dark-muted: #9A8A72;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  body.dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+  }
+
+  /* Top status bar area */
+  .status-bar {
+    height: 44px;
+    background: transparent;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 20px 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--umber-light);
+    justify-content: space-between;
+  }
+  body.dark .status-bar { color: var(--dark-muted); }
+
+  /* Header */
+  .app-header {
+    padding: 8px 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--umber);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  body.dark .logo { color: var(--gold-light); }
+
+  .logo-cross {
+    width: 18px;
+    height: 18px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-cross::before, .logo-cross::after {
+    content: '';
+    position: absolute;
+    background: var(--gold);
+    border-radius: 1px;
+  }
+  .logo-cross::before { width: 2px; height: 18px; }
+  .logo-cross::after { width: 12px; height: 2px; top: 5px; }
+
+  .dark-toggle {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--mist);
+    background: transparent;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    color: var(--umber-light);
+  }
+  body.dark .dark-toggle { border-color: var(--dark-border); color: var(--dark-muted); }
+  .dark-toggle:active { transform: scale(0.92); }
+
+  /* ======= TABS ======= */
+  .tab-bar {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: var(--parchment);
+    border-top: 1px solid var(--mist);
+    display: flex;
+    padding: 8px 0 20px;
+    z-index: 100;
+    transition: background 0.4s;
+  }
+  body.dark .tab-bar { background: var(--dark-card); border-color: var(--dark-border); }
+
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 0;
+    transition: all 0.2s;
+  }
+  .tab-icon {
+    font-size: 20px;
+    line-height: 1;
+    filter: grayscale(1) opacity(0.5);
+    transition: all 0.2s;
+  }
+  .tab-label {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mist);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  body.dark .tab-label { color: var(--dark-muted); }
+
+  .tab-btn.active .tab-icon { filter: none; }
+  .tab-btn.active .tab-label { color: var(--gold); }
+
+  /* ======= SCREENS ======= */
+  .screen {
+    display: none;
+    padding: 0 0 100px;
+    animation: fadeIn 0.3s ease;
+  }
+  .screen.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ======= HOME SCREEN ======= */
+  .liturgical-badge {
+    margin: 0 24px 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--umber);
+    font-weight: 500;
+  }
+  body.dark .liturgical-badge {
+    background: rgba(184,148,31,0.12);
+    border-color: rgba(184,148,31,0.3);
+    color: var(--gold-light);
+  }
+
+  .gospel-card {
+    margin: 0 20px 20px;
+    background: linear-gradient(145deg, var(--umber) 0%, #3D2510 100%);
+    border-radius: 20px;
+    padding: 28px 24px;
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .gospel-card:active { transform: scale(0.98); }
+
+  .gospel-card::before {
+    content: '✦';
+    position: absolute;
+    right: -10px; top: -10px;
+    font-size: 120px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+  }
+
+  .gospel-card-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .gospel-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+
+  .gospel-card-ref {
+    font-size: 13px;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .gospel-card-excerpt {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  .gospel-card-cta {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* Quick Actions */
+  .section-label {
+    padding: 0 24px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  body.dark .section-label { color: var(--dark-muted); }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 0 20px;
+    margin-bottom: 20px;
+  }
+
+  .quick-btn {
+    background: #fff;
+    border: 1px solid var(--parchment);
+    border-radius: 16px;
+    padding: 18px 16px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  body.dark .quick-btn { background: var(--dark-card); border-color: var(--dark-border); }
+  .quick-btn:active { transform: scale(0.96); }
+
+  .quick-btn-icon { font-size: 22px; }
+  .quick-btn-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--umber);
+    letter-spacing: 0.01em;
+  }
+  body.dark .quick-btn-title { color: var(--dark-text); }
+  .quick-btn-sub {
+    font-size: 11px;
+    color: var(--mist);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  body.dark .quick-btn-sub { color: var(--dark-muted); }
+
+  /* Quote */
+  .quote-card {
+    margin: 0 20px;
+    background: var(--parchment);
+    border-radius: 16px;
+    padding: 20px 22px;
+    border-left: 3px solid var(--gold);
+  }
+  body.dark .quote-card { background: var(--dark-card); border-left-color: var(--gold); }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--umber);
+    margin-bottom: 10px;
+  }
+  body.dark .quote-text { color: var(--dark-text); }
+
+  .quote-attr {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ======= GOSPEL SCREEN ======= */
+  .gospel-header {
+    background: linear-gradient(160deg, var(--umber) 0%, #3D2510 100%);
+    padding: 24px 24px 32px;
+    margin-bottom: -12px;
+  }
+
+  .gospel-day-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .gospel-main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .gospel-scripture-ref {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--gold-light);
+  }
+
+  .gospel-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+
+  .gospel-nav-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.15s;
+  }
+  .gospel-nav-btn:active { background: rgba(255,255,255,0.18); }
+
+  .gospel-body {
+    background: var(--cream);
+    border-radius: 20px 20px 0 0;
+    padding: 28px 24px;
+    min-height: 60vh;
+    transition: background 0.4s;
+  }
+  body.dark .gospel-body { background: var(--dark-bg); }
+
+  .gospel-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  body.dark .gospel-text { color: var(--dark-text); }
+
+  .gospel-section-title {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gospel-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold-pale);
+  }
+  body.dark .gospel-section-title::after { background: var(--dark-border); }
+
+  .reflection-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--umber-light);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  body.dark .reflection-text { color: var(--dark-muted); }
+
+  .apply-card {
+    background: var(--gold-pale);
+    border-radius: 14px;
+    padding: 18px 20px;
+    border: 1px solid rgba(184,148,31,0.25);
+  }
+  body.dark .apply-card { background: rgba(184,148,31,0.08); border-color: rgba(184,148,31,0.2); }
+
+  .apply-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--umber);
+    font-family: 'Cormorant Garamond', serif;
+  }
+  body.dark .apply-card p { color: var(--dark-text); }
+
+  /* ======= PRAYER SCREEN ======= */
+  .prayer-list {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .prayer-item {
+    background: #fff;
+    border: 1px solid var(--parchment);
+    border-radius: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  body.dark .prayer-item { background: var(--dark-card); border-color: var(--dark-border); }
+  .prayer-item:active { transform: scale(0.98); }
+
+  .prayer-item-left { display: flex; align-items: center; gap: 14px; }
+  .prayer-item-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--gold-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  body.dark .prayer-item-icon { background: rgba(184,148,31,0.12); }
+
+  .prayer-item-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--umber);
+    margin-bottom: 2px;
+  }
+  body.dark .prayer-item-name { color: var(--dark-text); }
+
+  .prayer-item-desc {
+    font-size: 12px;
+    color: var(--mist);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+  body.dark .prayer-item-desc { color: var(--dark-muted); }
+
+  .prayer-arrow { color: var(--mist); font-size: 14px; }
+
+  /* Prayer Detail */
+  .prayer-detail { display: none; }
+  .prayer-detail.open { display: block; animation: fadeIn 0.25s ease; }
+
+  .prayer-detail-header {
+    background: linear-gradient(145deg, var(--sage) 0%, #4A5940 100%);
+    padding: 24px;
+    color: #fff;
+    margin-bottom: -12px;
+  }
+
+  .prayer-back {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .prayer-detail-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .prayer-detail-when {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .prayer-detail-body {
+    background: var(--cream);
+    border-radius: 20px 20px 0 0;
+    padding: 28px 24px;
+    transition: background 0.4s;
+  }
+  body.dark .prayer-detail-body { background: var(--dark-bg); }
+
+  .step-list { margin-bottom: 24px; }
+  .step-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    border: 1px solid var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  body.dark .step-num { background: rgba(184,148,31,0.1); }
+
+  .step-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--umber-light);
+    padding-top: 3px;
+  }
+  body.dark .step-text { color: var(--dark-muted); }
+
+  .prayer-full-text {
+    background: var(--parchment);
+    border-radius: 16px;
+    padding: 22px;
+    border-left: 3px solid var(--gold);
+  }
+  body.dark .prayer-full-text { background: var(--dark-card); }
+
+  .prayer-full-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.85;
+    color: var(--umber);
+    font-style: italic;
+  }
+  body.dark .prayer-full-text p { color: var(--dark-text); }
+
+  /* ======= ROSARY SCREEN ======= */
+  .mystery-selector {
+    padding: 0 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mystery-btn {
+    border-radius: 14px;
+    border: 1px solid var(--parchment);
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  body.dark .mystery-btn { background: var(--dark-card); border-color: var(--dark-border); }
+  .mystery-btn:active { transform: scale(0.98); }
+
+  .mystery-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .mystery-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--umber);
+    margin-bottom: 1px;
+  }
+  body.dark .mystery-name { color: var(--dark-text); }
+
+  .mystery-days {
+    font-size: 11px;
+    color: var(--mist);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  body.dark .mystery-days { color: var(--dark-muted); }
+
+  /* Rosary Praying UI */
+  .rosary-praying { display: none; padding: 0 20px 20px; }
+  .rosary-praying.active { display: block; animation: fadeIn 0.3s ease; }
+
+  .rosary-progress-bar {
+    height: 3px;
+    background: var(--parchment);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  body.dark .rosary-progress-bar { background: var(--dark-border); }
+
+  .rosary-progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  .rosary-mystery-label {
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .rosary-mystery-label span {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .rosary-mystery-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    text-align: center;
+    color: var(--umber);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  body.dark .rosary-mystery-name { color: var(--dark-text); }
+
+  /* Full Rosary Beads */
+  .rosary-beads-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    overflow: visible;
+  }
+
+  .rosary-svg { max-width: 370px; width: 100%; }
+
+  .rosary-current-prayer {
+    background: var(--parchment);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    border: 1px solid rgba(184,148,31,0.2);
+  }
+  body.dark .rosary-current-prayer { background: var(--dark-card); border-color: var(--dark-border); }
+
+  .rosary-prayer-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .rosary-prayer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--umber);
+    margin-bottom: 10px;
+  }
+  body.dark .rosary-prayer-name { color: var(--dark-text); }
+
+  .rosary-prayer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--umber-light);
+    font-style: italic;
+  }
+  body.dark .rosary-prayer-text { color: var(--dark-muted); }
+
+  .rosary-step-counter {
+    text-align: center;
+    font-size: 12px;
+    color: var(--mist);
+    margin-top: 10px;
+  }
+  body.dark .rosary-step-counter { color: var(--dark-muted); }
+
+  .rosary-back-btn {
+    background: transparent;
+    border: 1px solid var(--mist);
+    color: var(--umber-light);
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+    font-family: 'Jost', sans-serif;
+  }
+  body.dark .rosary-back-btn { border-color: var(--dark-border); color: var(--dark-muted); }
+
+  /* Completion */
+  .completion-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 24px;
+    animation: fadeIn 0.4s ease;
+  }
+  .completion-screen.active { display: block; }
+
+  .completion-icon {
+    font-size: 60px;
+    margin-bottom: 16px;
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .completion-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--umber);
+    margin-bottom: 8px;
+  }
+  body.dark .completion-title { color: var(--gold-light); }
+
+  .completion-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--umber-light);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  body.dark .completion-sub { color: var(--dark-muted); }
+
+  .completion-btn {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* Screen titles */
+  .screen-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 500;
+    padding: 4px 24px 16px;
+    color: var(--umber);
+  }
+  body.dark .screen-title { color: var(--dark-text); }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--parchment); margin: 4px 24px 16px; }
+  body.dark .divider { background: var(--dark-border); }
+
+  /* ======= READING TABS ======= */
+  .reading-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 0 0 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .reading-tabs::-webkit-scrollbar { display: none; }
+
+  .reading-tab {
+    flex-shrink: 0;
+    background: var(--parchment);
+    border: 1px solid var(--mist);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    color: var(--umber-light);
+    transition: all 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  body.dark .reading-tab { background: var(--dark-card); border-color: var(--dark-border); color: var(--dark-muted); }
+  .reading-tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+  }
+  body.dark .reading-tab.active { background: var(--gold); color: var(--ink); }
+  .reading-tab:active { transform: scale(0.96); }
+
+  /* Reading section blocks */
+  .reading-section { display: none; animation: fadeIn 0.3s ease; }
+  .reading-section.active { display: block; }
+
+  .reading-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .reading-ref {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--umber-light);
+    margin-bottom: 14px;
+  }
+  body.dark .reading-ref { color: var(--dark-muted); }
+
+  .reading-content {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.85;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  body.dark .reading-content { color: var(--dark-text); }
+  .reading-content p { margin-bottom: 12px; }
+
+  .usccb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--parchment);
+    border: 1px solid var(--mist);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: var(--umber-light);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.15s;
+    margin-bottom: 20px;
+  }
+  body.dark .usccb-link { background: var(--dark-card); border-color: var(--dark-border); color: var(--dark-muted); }
+  .usccb-link:active { transform: scale(0.97); }
+
+  /* Error card */
+  .error-card {
+    background: var(--parchment);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    border: 1px solid rgba(184,148,31,0.2);
+  }
+  body.dark .error-card { background: var(--dark-card); border-color: var(--dark-border); }
+  .error-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--umber-light);
+    margin-bottom: 14px;
+  }
+  body.dark .error-card p { color: var(--dark-muted); }
+  .retry-btn {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.02em;
+  }
+  .retry-btn:active { transform: scale(0.96); }
+</style>
+<script src="https://cdn.scripture.api.bible/fums/fumsv2.min.js"></script>
+</head>
+<body>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span id="liturgical-status">Ordinary Time · Sunday</span>
+  <span id="current-date"></span>
+</div>
+
+<!-- App Header -->
+<div class="app-header">
+  <div class="logo">
+    <div class="logo-cross"></div>
+    Via Divina
+  </div>
+  <button class="dark-toggle" onclick="toggleDark()" id="dark-btn">☽</button>
+</div>
+
+<!-- ============ HOME SCREEN ============ -->
+<div class="screen active" id="screen-home">
+  <div class="liturgical-badge" id="home-liturgical-badge">
+    ✦ &nbsp;<span id="home-season-label">Loading…</span>
+  </div>
+
+  <div class="gospel-card" onclick="goToTab('gospel')">
+    <div class="gospel-card-label">Today's Gospel</div>
+    <div class="gospel-card-title" id="home-gospel-title">Loading today's reading…</div>
+    <div class="gospel-card-ref" id="home-gospel-ref"></div>
+    <div class="gospel-card-excerpt" id="home-gospel-excerpt"></div>
+    <div class="gospel-card-cta">Read Today's Readings →</div>
+  </div>
+
+  <div class="section-label">Quick Actions</div>
+  <div class="quick-actions">
+    <button class="quick-btn" onclick="goToTab('gospel')">
+      <div class="quick-btn-icon">📖</div>
+      <div class="quick-btn-title">Daily Reading</div>
+      <div class="quick-btn-sub">Today's Gospel</div>
+    </button>
+    <button class="quick-btn" onclick="goToTab('rosary')">
+      <div class="quick-btn-icon">📿</div>
+      <div class="quick-btn-title">Pray Rosary</div>
+      <div class="quick-btn-sub">Step-by-step guide</div>
+    </button>
+    <button class="quick-btn" onclick="goToTab('prayers')">
+      <div class="quick-btn-icon">🙏</div>
+      <div class="quick-btn-title">Browse Prayers</div>
+      <div class="quick-btn-sub">Learn & practice</div>
+    </button>
+    <button class="quick-btn" onclick="goToTab('prayers'); showPrayer('morning')">
+      <div class="quick-btn-icon">🌅</div>
+      <div class="quick-btn-title">Morning Prayer</div>
+      <div class="quick-btn-sub">Start your day</div>
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">Daily Encouragement</div>
+  <div class="quote-card">
+    <div class="quote-text">"He who sings prays twice. Open your heart this day and let your life become a song of praise."</div>
+    <div class="quote-attr">— St. Augustine of Hippo</div>
+  </div>
+</div>
+
+<!-- ============ GOSPEL SCREEN ============ -->
+<div class="screen" id="screen-gospel">
+  <div class="gospel-header">
+    <div class="gospel-day-label" id="gospel-day-label">✦ &nbsp;Loading…</div>
+    <div class="gospel-main-title" id="gospel-main-title">Daily Readings</div>
+    <div class="gospel-scripture-ref" id="gospel-scripture-ref"></div>
+    <div class="gospel-nav">
+      <button class="gospel-nav-btn" onclick="navigateDay(-1)">← Yesterday</button>
+      <button class="gospel-nav-btn" onclick="navigateDay(1)">Tomorrow →</button>
+    </div>
+  </div>
+
+  <div class="gospel-body" id="gospel-body">
+    <!-- Skeleton loader shown while fetching -->
+    <div id="gospel-loading" style="text-align:center; padding:40px 0; color:var(--mist);">
+      <div style="font-size:32px; margin-bottom:12px; animation: pulse 1.8s ease infinite;">📖</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:17px; font-style:italic;">Fetching today's readings…</div>
+    </div>
+    <!-- Dynamic readings injected here -->
+    <div id="gospel-readings-content" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ============ PRAYERS SCREEN ============ -->
+<div class="screen" id="screen-prayers">
+
+  <!-- Prayer List -->
+  <div id="prayer-list-view">
+    <div class="screen-title">Prayer Guide</div>
+    <div class="prayer-list">
+
+      <div class="prayer-item" onclick="showPrayer('sign-of-cross')">
+        <div class="prayer-item-left">
+          <div class="prayer-item-icon">✝️</div>
+          <div>
+            <div class="prayer-item-name">Sign of the Cross</div>
+            <div class="prayer-item-desc">Begin every prayer</div>
+          </div>
+        </div>
+        <div class="prayer-arrow">›</div>
+      </div>
+
+      <div class="prayer-item" onclick="showPrayer('our-father')">
+        <div class="prayer-item-left">
+          <div class="prayer-item-icon">🕊️</div>
+          <div>
+            <div class="prayer-item-name">Our Father</div>
+            <div class="prayer-item-desc">The prayer Jesus taught</div>
+          </div>
+        </div>
+        <div class="prayer-arrow">›</div>
+      </div>
+
+      <div class="prayer-item" onclick="showPrayer('hail-mary')">
+        <div class="prayer-item-left">
+          <div class="prayer-item-icon">🌹</div>
+          <div>
+            <div class="prayer-item-name">Hail Mary</div>
+            <div class="prayer-item-desc">Prayer to Our Lady</div>
+          </div>
+        </div>
+        <div class="prayer-arrow">›</div>
+      </div>
+
+      <div class="prayer-item" onclick="showPrayer('glory-be')">
+        <div class="prayer-item-left">
+          <div class="prayer-item-icon">✨</div>
+          <div>
+            <div class="prayer-item-name">Glory Be</div>
+            <div class="prayer-item-desc">Praise to the Trinity</div>
+          </div>
+        </div>
+        <div class="prayer-arrow">›</div>
+      </div>
+
+      <div class="prayer-item" onclick="showPrayer('apostles-creed')">
+        <div class="prayer-item-left">
+          <div class="prayer-item-icon">📜</div>
+          <div>
+            <div class="prayer-item-name">Apostles' Creed</div>
+            <div class="prayer-item-desc">Profession of faith</div>
+          </div>
+        </div>
+        <div class="prayer-arrow">›</div>
+      </div>
+
+      <div class="prayer-item" onclick="showPrayer('morning')">
+        <div class="prayer-item-left">
+          <div class="prayer-item-icon">🌅</div>
+          <div>
+            <div class="prayer-item-name">Morning Prayer</div>
+            <div class="prayer-item-desc">Offer your day to God</div>
+          </div>
+        </div>
+        <div class="prayer-arrow">›</div>
+      </div>
+
+      <div class="prayer-item" onclick="showPrayer('evening')">
+        <div class="prayer-item-left">
+          <div class="prayer-item-icon">🌙</div>
+          <div>
+            <div class="prayer-item-name">Evening Prayer</div>
+            <div class="prayer-item-desc">End your day with gratitude</div>
+          </div>
+        </div>
+        <div class="prayer-arrow">›</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Prayer Detail Views -->
+  <div id="prayer-detail-view" class="prayer-detail">
+    <div id="prayer-detail-content"></div>
+  </div>
+</div>
+
+<!-- ============ ROSARY SCREEN ============ -->
+<div class="screen" id="screen-rosary">
+
+  <!-- Mystery Selector -->
+  <div id="mystery-selector-view">
+    <div class="screen-title">Pray the Rosary</div>
+    <div class="section-label" style="margin-bottom:8px;">Select a Mystery</div>
+    <div class="mystery-selector">
+      <div class="mystery-btn" onclick="startRosary('Joyful')">
+        <div class="mystery-dot" style="background:#D4AF55;"></div>
+        <div>
+          <div class="mystery-name">Joyful Mysteries</div>
+          <div class="mystery-days">Monday & Saturday</div>
+        </div>
+      </div>
+      <div class="mystery-btn" onclick="startRosary('Luminous')">
+        <div class="mystery-dot" style="background:#5B7FA6;"></div>
+        <div>
+          <div class="mystery-name">Luminous Mysteries</div>
+          <div class="mystery-days">Thursday</div>
+        </div>
+      </div>
+      <div class="mystery-btn" onclick="startRosary('Sorrowful')">
+        <div class="mystery-dot" style="background:#6B2737;"></div>
+        <div>
+          <div class="mystery-name">Sorrowful Mysteries</div>
+          <div class="mystery-days">Tuesday & Friday</div>
+        </div>
+      </div>
+      <div class="mystery-btn" onclick="startRosary('Glorious')">
+        <div class="mystery-dot" style="background:#6B7C5E;"></div>
+        <div>
+          <div class="mystery-name">Glorious Mysteries</div>
+          <div class="mystery-days">Wednesday & Sunday</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Rosary -->
+  <div id="rosary-praying-view" class="rosary-praying">
+    <button class="rosary-back-btn" onclick="endRosary()">← Change Mystery</button>
+    <div class="rosary-progress-bar">
+      <div class="rosary-progress-fill" id="rosary-fill" style="width:0%"></div>
+    </div>
+
+    <div class="rosary-mystery-label">
+      <span id="rosary-mystery-label-text">Joyful Mysteries</span>
+    </div>
+    <div class="rosary-mystery-name" id="rosary-current-mystery">The Annunciation</div>
+
+    <!-- SVG Rosary Beads - Full Rosary (generated by JS) -->
+    <div class="rosary-beads-container">
+      <svg class="rosary-svg" viewBox="0 0 370 500" xmlns="http://www.w3.org/2000/svg" id="rosary-svg">
+        <!-- Rosary will be drawn by initRosarySVG() -->
+      </svg>
+    </div>
+
+    <div class="rosary-current-prayer">
+      <div class="rosary-prayer-label" id="rosary-prayer-type">Current Prayer</div>
+      <div class="rosary-prayer-name" id="rosary-prayer-name">Our Father</div>
+      <div class="rosary-prayer-text" id="rosary-prayer-text">Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven…</div>
+    </div>
+
+    <div class="rosary-step-counter" id="rosary-step-counter">Step 1 of 59</div>
+  </div>
+
+  <!-- Completion -->
+  <div id="rosary-completion" class="completion-screen">
+    <div class="completion-icon">🌹</div>
+    <div class="completion-title">Rosary Complete</div>
+    <div class="completion-sub">You have completed the Holy Rosary.<br>May Our Lady carry your intentions<br>to her Son.</div>
+    <button class="completion-btn" onclick="endRosary()">Pray Again</button>
+  </div>
+</div>
+
+<!-- ============ BOTTOM TAB BAR ============ -->
+<nav class="tab-bar">
+  <button class="tab-btn active" id="tab-home" onclick="goToTab('home')">
+    <span class="tab-icon">🏠</span>
+    <span class="tab-label">Home</span>
+  </button>
+  <button class="tab-btn" id="tab-gospel" onclick="goToTab('gospel')">
+    <span class="tab-icon">📖</span>
+    <span class="tab-label">Gospel</span>
+  </button>
+  <button class="tab-btn" id="tab-prayers" onclick="goToTab('prayers')">
+    <span class="tab-icon">🙏</span>
+    <span class="tab-label">Prayers</span>
+  </button>
+  <button class="tab-btn" id="tab-rosary" onclick="goToTab('rosary')">
+    <span class="tab-icon">📿</span>
+    <span class="tab-label">Rosary</span>
+  </button>
+</nav>
+
+<script>
+// ======= PRAYER DATA =======
+const prayers = {
+  'sign-of-cross': {
+    name: 'Sign of the Cross',
+    icon: '✝️',
+    color: 'linear-gradient(145deg, #5C3D1E 0%, #3D2510 100%)',
+    meaning: 'The Sign of the Cross is a profession of faith in the Holy Trinity — Father, Son, and Holy Spirit — and in Christ\'s redemptive sacrifice. It marks the beginning and end of every Catholic prayer.',
+    when: 'Before and after every prayer; at Mass; upon entering a church.',
+    steps: [
+      'Stand or sit quietly, still your mind.',
+      'Raise your right hand to your forehead.',
+      'Say "In the name of the Father" as you touch your forehead.',
+      'Touch your chest and say "and of the Son."',
+      'Touch your left shoulder, then right, saying "and of the Holy Spirit."',
+      'Fold your hands and say "Amen."'
+    ],
+    text: 'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.'
+  },
+  'our-father': {
+    name: 'Our Father',
+    icon: '🕊️',
+    color: 'linear-gradient(145deg, #3A5A8A 0%, #2A3D5E 100%)',
+    meaning: 'The Our Father — also called the Lord\'s Prayer — is the prayer Christ himself taught his disciples. It encompasses praise, surrender, petition, forgiveness, and trust all in a few profound lines.',
+    when: 'Daily personal prayer; the Rosary; at Mass; grace before meals.',
+    steps: [
+      'Begin with a moment of recollection — bring God to mind.',
+      'Pray the opening address slowly: "Our Father, who art in heaven…"',
+      'Pause on "Thy will be done" — genuinely offer your day to God.',
+      'In "Give us this day our daily bread," ask for both material and spiritual sustenance.',
+      'Reflect on "Forgive us… as we forgive" — call to mind anyone you need to forgive.',
+      'Close with trust: "Deliver us from evil. Amen."'
+    ],
+    text: 'Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.'
+  },
+  'hail-mary': {
+    name: 'Hail Mary',
+    icon: '🌹',
+    color: 'linear-gradient(145deg, #7A3A4E 0%, #4A1E2E 100%)',
+    meaning: 'The Hail Mary combines the angel Gabriel\'s greeting to Mary and Elizabeth\'s exclamation with a humble petition for her intercession. It is a prayer of trust in Mary\'s motherly care.',
+    when: 'During the Rosary; personal Marian devotion; moments of need.',
+    steps: [
+      'Begin slowly and peacefully — this is not a rush.',
+      'The first half ("Hail Mary… blessed is the fruit of thy womb, Jesus") is scripture.',
+      'Pause slightly after "Jesus" before beginning the petition.',
+      'In "pray for us sinners" — sincerely acknowledge your need for grace.',
+      '"Now and at the hour of our death" — entrust your whole life to Mary\'s care.',
+      'Close with "Amen" and rest briefly in Mary\'s presence.'
+    ],
+    text: 'Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.'
+  },
+  'glory-be': {
+    name: 'Glory Be',
+    icon: '✨',
+    color: 'linear-gradient(145deg, #4A6B5E 0%, #2E4038 100%)',
+    meaning: 'The Glory Be (Doxology) is a short but profound prayer of praise to the Holy Trinity. It acknowledges God\'s eternal nature and glory — past, present, and forever.',
+    when: 'After each decade of the Rosary; at the end of Psalms; moments of gratitude.',
+    steps: [
+      'Use this prayer as a brief but sincere act of worship.',
+      'Begin: "Glory be to the Father" — direct your heart upward.',
+      '"And to the Son, and to the Holy Spirit" — acknowledge the full Trinity.',
+      '"As it was in the beginning" — God\'s glory is eternal, unchanging.',
+      '"Is now, and ever shall be, world without end" — surrender to that eternity.',
+      '"Amen." — let it be so.'
+    ],
+    text: 'Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.'
+  },
+  'apostles-creed': {
+    name: 'Apostles\' Creed',
+    icon: '📜',
+    color: 'linear-gradient(145deg, #5C4A1E 0%, #3A2E10 100%)',
+    meaning: 'The Apostles\' Creed is the ancient summary of Christian faith, tracing its roots to the early Church. It professes belief in the Father, the life and resurrection of Jesus, and the work of the Holy Spirit.',
+    when: 'Beginning of the Rosary; Sunday Mass; RCIA; personal faith renewal.',
+    steps: [
+      'Read the Creed slowly — this is not meant to be rushed.',
+      'At "I believe" — make each statement your own personal profession.',
+      'When you say "born of the Virgin Mary" — bow your head briefly.',
+      'At "he suffered, died, and was buried" — pause and give thanks.',
+      '"I believe in the resurrection of the body" — let that hope land in your heart.',
+      'Close with "Amen" — a full, wholehearted agreement.'
+    ],
+    text: 'I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.'
+  },
+  'morning': {
+    name: 'Morning Prayer',
+    icon: '🌅',
+    color: 'linear-gradient(145deg, #8B6340 0%, #5C3D1E 100%)',
+    meaning: 'Morning Prayer is an act of consecration — offering the coming day entirely to God before it begins. It sets the tone of your heart and reminds you whose you are.',
+    when: 'Upon waking; before beginning your day\'s work.',
+    steps: [
+      'Pray before checking your phone — before the world takes hold.',
+      'Begin by acknowledging God\'s presence: "Lord, you are here."',
+      'Offer your thoughts, work, joys, and difficulties to him.',
+      'Ask for the Holy Spirit\'s guidance throughout the day.',
+      'End with a brief Our Father or Hail Mary.',
+      'Rise and begin your day with peace.'
+    ],
+    text: 'O my God, I offer you this day all my prayers, works, joys, and sufferings, in union with the Sacred Heart of Jesus, for the intentions of your greater glory. Holy Spirit, guide my heart and my words this day. Our Lady, keep me close. Amen.'
+  },
+  'evening': {
+    name: 'Evening Prayer',
+    icon: '🌙',
+    color: 'linear-gradient(145deg, #2A3A5A 0%, #1A2438 100%)',
+    meaning: 'Evening Prayer is a time to examine the day in gratitude and humility — to thank God for graces received, to ask forgiveness for failings, and to entrust the night into his hands.',
+    when: 'At day\'s end; before sleep; after the evening meal.',
+    steps: [
+      'Find a quiet moment before sleep — put the phone down.',
+      'Briefly review your day: Where did you encounter God? Where did you fall short?',
+      'Give thanks for three specific graces from today.',
+      'Ask forgiveness for any sins or failures with sincerity.',
+      'Commend yourself to God\'s protection through the night.',
+      'End with a Hail Mary, asking Mary to watch over you.'
+    ],
+    text: 'Lord, as this day ends I give you thanks. You have been with me in every moment. Forgive me for the ways I have failed to love. I trust my rest and my tomorrow entirely into your hands. Watch over me through this night, and let me rise again to serve you. Amen.'
+  }
+};
+
+// ======= ROSARY DATA =======
+const rosarySteps = [
+  { type: 'Profession of Faith', name: 'Apostles\' Creed', text: 'I believe in God, the Father almighty, Creator of heaven and earth…', bead: -1 },
+  { type: 'Opening Prayer', name: 'Our Father', text: 'Our Father, who art in heaven, hallowed be thy name…', bead: 0 },
+  { type: 'For Faith', name: 'Hail Mary (×3)', text: 'Hail Mary, full of grace, the Lord is with thee; blessed art thou among women…', bead: 1 },
+  { type: 'Closing Doxology', name: 'Glory Be', text: 'Glory be to the Father, and to the Son, and to the Holy Spirit…', bead: 1 },
+];
+
+// Generate 5 decades
+const mysteries = {
+  'Joyful': ['The Annunciation', 'The Visitation', 'The Nativity', 'The Presentation', 'Finding in the Temple'],
+  'Luminous': ['Baptism of Jesus', 'Wedding at Cana', 'Proclamation of Kingdom', 'The Transfiguration', 'Institution of Eucharist'],
+  'Sorrowful': ['Agony in the Garden', 'Scourging at the Pillar', 'Crowning with Thorns', 'Carrying the Cross', 'The Crucifixion'],
+  'Glorious': ['The Resurrection', 'The Ascension', 'Descent of Holy Spirit', 'Assumption of Mary', 'Coronation of Mary']
+};
+
+let rosaryStepsFull = [];
+let currentRosaryStep = 0;
+let currentMystery = 'Joyful';
+
+function buildRosarySteps(mysteryType) {
+  const mys = mysteries[mysteryType];
+  let steps = [
+    { type: 'Profession of Faith', name: 'Apostles\' Creed', text: 'I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord…', bead: 0 },
+    { type: 'Opening Prayer', name: 'Our Father', text: 'Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done…', bead: 0 },
+    { type: 'For Faith, Hope & Charity', name: 'Hail Mary', text: 'Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus…', bead: 1 },
+    { type: 'For Faith, Hope & Charity', name: 'Hail Mary', text: 'Hail Mary, full of grace, the Lord is with thee; blessed art thou among women…', bead: 1 },
+    { type: 'For Faith, Hope & Charity', name: 'Hail Mary', text: 'Hail Mary, full of grace, the Lord is with thee; blessed art thou among women…', bead: 1 },
+    { type: 'Closing Doxology', name: 'Glory Be', text: 'Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be…', bead: 1 },
+  ];
+  for (let d = 0; d < 5; d++) {
+    steps.push({ type: `Decade ${d+1} · ${mysteryType} Mystery`, name: 'Our Father', text: `Our Father, who art in heaven, hallowed be thy name… Meditate on: ${mys[d]}`, bead: (d % 8) });
+    for (let h = 0; h < 10; h++) {
+      steps.push({ type: `${mys[d]}`, name: 'Hail Mary', text: 'Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.', bead: (d % 8) });
+    }
+    steps.push({ type: 'Doxology', name: 'Glory Be', text: 'Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.', bead: (d % 8) });
+    steps.push({ type: 'Fatima Prayer', name: 'O My Jesus', text: 'O my Jesus, forgive us our sins, save us from the fires of hell. Lead all souls to heaven, especially those most in need of thy mercy.', bead: (d % 8) });
+  }
+  steps.push({ type: 'Concluding Prayer', name: 'Hail Holy Queen', text: 'Hail, Holy Queen, Mother of Mercy! Our life, our sweetness and our hope! To thee do we cry, poor banished children of Eve; to thee do we send up our sighs…', bead: 0 });
+  return steps;
+}
+
+// ======= NAVIGATION =======
+function goToTab(tab) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + tab).classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+
+  if (tab === 'prayers') {
+    document.getElementById('prayer-list-view').style.display = 'block';
+    document.getElementById('prayer-detail-view').classList.remove('open');
+  }
+}
+
+// ======= DARK MODE =======
+function toggleDark() {
+  document.body.classList.toggle('dark');
+  const btn = document.getElementById('dark-btn');
+  btn.textContent = document.body.classList.contains('dark') ? '☀' : '☽';
+}
+
+// ======= PRAYERS =======
+function showPrayer(id) {
+  goToTab('prayers');
+  const p = prayers[id];
+  if (!p) return;
+
+  document.getElementById('prayer-list-view').style.display = 'none';
+
+  const stepsHtml = p.steps.map((s, i) => `
+    <div class="step-item">
+      <div class="step-num">${i+1}</div>
+      <div class="step-text">${s}</div>
+    </div>`).join('');
+
+  document.getElementById('prayer-detail-content').innerHTML = `
+    <div class="prayer-detail-header" style="background:${p.color}">
+      <button class="prayer-back" onclick="hidePrayer()">← All Prayers</button>
+      <div class="prayer-detail-title">${p.icon} ${p.name}</div>
+      <div class="prayer-detail-when">${p.when}</div>
+    </div>
+    <div class="prayer-detail-body">
+      <div class="gospel-section-title">What It Means</div>
+      <div class="reflection-text">${p.meaning}</div>
+
+      <div class="gospel-section-title">How To Pray</div>
+      <div class="step-list">${stepsHtml}</div>
+
+      <div class="gospel-section-title">Full Prayer</div>
+      <div class="prayer-full-text"><p>${p.text}</p></div>
+    </div>
+  `;
+
+  document.getElementById('prayer-detail-view').classList.add('open');
+}
+
+function hidePrayer() {
+  document.getElementById('prayer-list-view').style.display = 'block';
+  document.getElementById('prayer-detail-view').classList.remove('open');
+}
+
+// ======= ROSARY =======
+function startRosary(mysteryType) {
+  currentMystery = mysteryType;
+  rosaryStepsFull = buildRosarySteps(mysteryType);
+  currentRosaryStep = 0;
+
+  document.getElementById('mystery-selector-view').style.display = 'none';
+  document.getElementById('rosary-praying-view').classList.add('active');
+  document.getElementById('rosary-completion').classList.remove('active');
+  document.getElementById('rosary-mystery-label-text').textContent = mysteryType + ' Mysteries';
+
+  initRosarySVG();
+  updateRosaryUI();
+}
+
+function updateRosaryUI() {
+  const step = rosaryStepsFull[currentRosaryStep];
+  const total = rosaryStepsFull.length;
+  const pct = Math.round((currentRosaryStep / total) * 100);
+
+  document.getElementById('rosary-fill').style.width = pct + '%';
+  document.getElementById('rosary-prayer-type').textContent = step.type;
+  document.getElementById('rosary-prayer-name').textContent = step.name;
+  document.getElementById('rosary-prayer-text').textContent = step.text;
+  document.getElementById('rosary-step-counter').textContent = `Step ${currentRosaryStep+1} of ${total}`;
+
+  // Update current mystery name
+  const decade = Math.max(0, Math.floor((currentRosaryStep - 6) / 13));
+  const mys = mysteries[currentMystery];
+  if (decade < 5 && currentRosaryStep > 5) {
+    document.getElementById('rosary-current-mystery').textContent = mys[decade];
+  } else {
+    document.getElementById('rosary-current-mystery').textContent = currentMystery + ' Mysteries';
+  }
+
+  // Highlight beads - all up to current are "prayed", current is "active"
+  highlightAllBeads();
+}
+
+function highlightAllBeads() {
+  if (!window._stepToBeadMap) return;
+  const map = window._stepToBeadMap;
+  const allBeadEls = document.querySelectorAll('#rosary-svg .rosary-bead');
+  
+  // Build a set of bead indices that have been "prayed" and which is "current"
+  const currentBeadIdx = map[currentRosaryStep];
+  const prayedBeadIndices = new Set();
+  for (let s = 0; s < currentRosaryStep; s++) {
+    prayedBeadIndices.add(map[s]);
+  }
+
+  allBeadEls.forEach(el => {
+    const beadIdx = parseInt(el.dataset.beadIndex || '0');
+    const isCurrent = beadIdx === currentBeadIdx;
+    const isPrayed = prayedBeadIndices.has(beadIdx) && !isCurrent;
+    const isOF = el.dataset.type === 'of';
+    const isCrucifix = el.dataset.type === 'crucifix';
+
+    if (isCrucifix) {
+      // Handle crucifix group - find child rects
+      const rects = el.querySelectorAll('rect');
+      if (isCurrent) {
+        rects.forEach(r => {
+          r.setAttribute('fill', '#D4AF55');
+          r.setAttribute('stroke', '#FFD700');
+        });
+        el.style.filter = 'drop-shadow(0 0 6px rgba(184,148,31,0.6))';
+      } else if (isPrayed) {
+        rects.forEach(r => {
+          r.setAttribute('fill', '#8B7340');
+          r.setAttribute('stroke', '#6B5A30');
+        });
+        el.style.filter = 'none';
+      } else {
+        rects.forEach(r => {
+          r.setAttribute('fill', '#B8941F');
+          r.setAttribute('stroke', '#D4AF55');
+        });
+        el.style.filter = 'none';
+      }
+      return;
+    }
+
+    if (isCurrent) {
+      el.setAttribute('fill', '#B8941F');
+      el.setAttribute('stroke', '#D4AF55');
+      el.setAttribute('stroke-width', '2');
+      el.style.filter = 'drop-shadow(0 0 4px rgba(184,148,31,0.5))';
+    } else if (isPrayed) {
+      el.setAttribute('fill', '#a08a5c');
+      el.setAttribute('stroke', '#8B7340');
+      el.setAttribute('stroke-width', '1.2');
+      el.style.filter = 'none';
+    } else {
+      el.setAttribute('fill', '#EDE5D4');
+      el.setAttribute('stroke', isOF ? '#B8941F' : '#C9BEA8');
+      el.setAttribute('stroke-width', isOF ? '1.5' : '1.2');
+      el.style.filter = 'none';
+    }
+  });
+}
+
+function tapBead(idx) {
+  if (idx >= 0 && idx < rosaryStepsFull.length) {
+    currentRosaryStep = idx;
+    updateRosaryUI();
+  }
+}
+
+function nextRosaryBead() {
+  if (currentRosaryStep < rosaryStepsFull.length - 1) {
+    currentRosaryStep++;
+    updateRosaryUI();
+  } else {
+    // Complete
+    document.getElementById('rosary-praying-view').classList.remove('active');
+    document.getElementById('rosary-completion').classList.add('active');
+  }
+}
+
+// ── Build the full rosary SVG with every bead ──
+function initRosarySVG() {
+  const svg = document.getElementById('rosary-svg');
+  svg.innerHTML = '';
+
+  const cx = 185, cy = 200; // center of loop
+  const rx = 130, ry = 130; // loop radii (circle)
+
+  // Bead positions array — index = step index in rosaryStepsFull
+  // Structure:
+  // Step 0: Crucifix (Apostles' Creed) — at bottom of stem
+  // Step 1: Our Father — stem bead 1
+  // Step 2-4: 3 Hail Marys — stem beads
+  // Step 5: Glory Be — stem bead (top of stem, connects to loop)
+  // Steps 6-70 (5 decades x 13 steps each):
+  //   Each decade: Our Father (1) + Hail Mary (10) + Glory Be (1) + Fatima (1)
+  //   But Glory Be & Fatima share position with the Our Father bead of next decade
+  //   Actually in our data, each decade is 13 steps, the Glory Be and Fatima
+  //   are separate steps but visually we place a bead per prayer said.
+  // Step 71: Hail Holy Queen — at the junction bead
+
+  // HOWEVER — the actual rosary has these physical beads:
+  // 1 crucifix, 1 OF bead, 3 HM beads, 1 OF bead (junction),
+  // then 5 decades of (1 OF bead + 10 HM beads) = 55 beads in loop + 5 OF = 59 beads + crucifix
+  // Total physical beads: 59 beads + crucifix = 60 positions
+  // But we have more steps (Glory Be & Fatima don't have their own bead — they're prayed on the same position)
+  // Let's map: each step maps to a bead index (physical bead position)
+
+  // Physical bead positions:
+  // 0: Crucifix
+  // 1: Stem Our Father
+  // 2,3,4: Stem Hail Marys
+  // 5: Junction bead (Glory Be / first Our Father position)
+  // Then on the loop: 5 decades, each has 1 OF bead + 10 HM beads = 11 beads
+  // Decade 1: beads 6 (OF) + 7-16 (HM)
+  // Decade 2: beads 17 (OF) + 18-27 (HM)
+  // ...etc, total loop beads = 55, so bead indices 6-60
+  // Plus 5 OF beads between decades at 6, 17, 28, 39, 50
+  // Actually the OF bead starts each decade, then 10 HM beads
+
+  // Let's define bead coords
+  const beadPositions = []; // {x, y, r, type}
+
+  // ── Stem beads (vertical, bottom to top) ──
+  const stemBottom = 460;
+  const stemTop = cy + ry + 15; // where stem meets loop
+  const stemX = cx;
+
+  // Crucifix position
+  beadPositions.push({ x: stemX, y: stemBottom, r: 0, type: 'crucifix' });
+
+  // Stem beads: OF, HM, HM, HM
+  const stemBeadCount = 4;
+  const stemSpacing = (stemBottom - 30 - stemTop) / (stemBeadCount + 1);
+  for (let i = 0; i < stemBeadCount; i++) {
+    const y = stemBottom - 30 - stemSpacing * (i + 1);
+    const type = i === 0 ? 'of' : 'hm';
+    beadPositions.push({ x: stemX, y, r: type === 'of' ? 7 : 5.5, type });
+  }
+
+  // Junction bead (where stem meets loop — top of stem)
+  beadPositions.push({ x: stemX, y: stemTop - 5, r: 7, type: 'of' });
+
+  // ── Loop beads (5 decades around a circle) ──
+  // The loop goes clockwise starting from the bottom-center (junction)
+  // Each decade: 1 OF bead + 10 HM beads = 11 beads
+  // Between decades: the OF bead of the next decade acts as separator
+  // Total: 55 beads on the loop
+
+  // Distribute 55 beads + 5 gap spaces around the circle
+  // The junction is at the bottom. Going clockwise:
+  // D1: 11 beads, then small gap, D2: 11 beads, etc.
+
+  const totalLoopBeads = 55;
+  const gapAngle = 0.08; // radians gap between decades
+  const totalGapAngle = gapAngle * 5;
+  const availableAngle = 2 * Math.PI - totalGapAngle;
+  const beadAngle = availableAngle / totalLoopBeads;
+
+  // Start angle: bottom of circle = Math.PI/2, going clockwise
+  let angle = Math.PI / 2 + 0.02; // tiny offset so first bead isn't exactly on junction
+
+  for (let d = 0; d < 5; d++) {
+    // Our Father bead
+    angle += beadAngle;
+    const ofx = cx + rx * Math.cos(angle);
+    const ofy = cy + ry * Math.sin(angle);
+    beadPositions.push({ x: ofx, y: ofy, r: 7, type: 'of' });
+
+    // 10 Hail Mary beads
+    for (let h = 0; h < 10; h++) {
+      angle += beadAngle;
+      const hx = cx + rx * Math.cos(angle);
+      const hy = cy + ry * Math.sin(angle);
+      beadPositions.push({ x: hx, y: hy, r: 5, type: 'hm' });
+    }
+
+    // Gap between decades
+    angle += gapAngle;
+  }
+
+  // Now map rosary steps to bead positions.
+  // rosaryStepsFull has these steps:
+  // 0: Creed → bead 0 (crucifix)
+  // 1: Our Father → bead 1 (stem OF)
+  // 2: Hail Mary → bead 2
+  // 3: Hail Mary → bead 3
+  // 4: Hail Mary → bead 4
+  // 5: Glory Be → bead 5 (junction) — no own bead, shares junction
+  // Then 5 decades, each 13 steps:
+  //   OF → next bead (OF on loop)
+  //   HM x10 → next 10 beads
+  //   Glory Be → shares last HM bead position
+  //   Fatima → shares last HM bead position
+  // Final: Hail Holy Queen → junction bead (5)
+
+  const stepToBeadMap = [];
+  // Steps 0-5
+  stepToBeadMap.push(0); // Creed → crucifix
+  stepToBeadMap.push(1); // OF
+  stepToBeadMap.push(2); // HM
+  stepToBeadMap.push(3); // HM
+  stepToBeadMap.push(4); // HM
+  stepToBeadMap.push(5); // Glory Be → junction
+
+  // 5 decades
+  let loopBeadIdx = 6; // first loop bead
+  for (let d = 0; d < 5; d++) {
+    // Our Father
+    stepToBeadMap.push(loopBeadIdx);
+    loopBeadIdx++;
+    // 10 Hail Marys
+    for (let h = 0; h < 10; h++) {
+      stepToBeadMap.push(loopBeadIdx);
+      loopBeadIdx++;
+    }
+    // Glory Be — shares last HM bead
+    stepToBeadMap.push(loopBeadIdx - 1);
+    // Fatima — shares last HM bead
+    stepToBeadMap.push(loopBeadIdx - 1);
+  }
+  // Hail Holy Queen — junction
+  stepToBeadMap.push(5);
+
+  // Store globally
+  window._rosaryBeadPositions = beadPositions;
+  window._stepToBeadMap = stepToBeadMap;
+
+  // ── Draw SVG ──
+
+  // Chain lines for stem
+  const chainColor = '#C9BEA8';
+  // Stem line from crucifix to junction
+  const stemLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  stemLine.setAttribute('x1', stemX);
+  stemLine.setAttribute('y1', stemBottom - 12);
+  stemLine.setAttribute('x2', stemX);
+  stemLine.setAttribute('y2', stemTop - 5);
+  stemLine.setAttribute('stroke', chainColor);
+  stemLine.setAttribute('stroke-width', '1.2');
+  svg.appendChild(stemLine);
+
+  // Loop chain (ellipse)
+  const loopChain = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+  loopChain.setAttribute('cx', cx);
+  loopChain.setAttribute('cy', cy);
+  loopChain.setAttribute('rx', rx);
+  loopChain.setAttribute('ry', ry);
+  loopChain.setAttribute('fill', 'none');
+  loopChain.setAttribute('stroke', chainColor);
+  loopChain.setAttribute('stroke-width', '1.2');
+  svg.appendChild(loopChain);
+
+  // Connection from junction to loop bottom
+  const connLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  connLine.setAttribute('x1', stemX);
+  connLine.setAttribute('y1', stemTop - 5);
+  connLine.setAttribute('x2', stemX);
+  connLine.setAttribute('y2', cy + ry);
+  connLine.setAttribute('stroke', chainColor);
+  connLine.setAttribute('stroke-width', '1.2');
+  svg.appendChild(connLine);
+
+  // Draw crucifix
+  const crucifixGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  crucifixGroup.style.cursor = 'pointer';
+  crucifixGroup.onclick = () => tapBead(0);
+  crucifixGroup.classList.add('rosary-bead');
+  crucifixGroup.dataset.type = 'crucifix';
+  crucifixGroup.dataset.beadIndex = '0';
+
+  // Cross shape
+  const crossV = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  crossV.setAttribute('x', stemX - 3);
+  crossV.setAttribute('y', stemBottom - 10);
+  crossV.setAttribute('width', 6);
+  crossV.setAttribute('height', 24);
+  crossV.setAttribute('rx', 1.5);
+  crossV.setAttribute('fill', '#B8941F');
+  crossV.setAttribute('stroke', '#D4AF55');
+  crossV.setAttribute('stroke-width', '1');
+  crucifixGroup.appendChild(crossV);
+
+  const crossH = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  crossH.setAttribute('x', stemX - 9);
+  crossH.setAttribute('y', stemBottom - 4);
+  crossH.setAttribute('width', 18);
+  crossH.setAttribute('height', 5);
+  crossH.setAttribute('rx', 1.5);
+  crossH.setAttribute('fill', '#B8941F');
+  crossH.setAttribute('stroke', '#D4AF55');
+  crossH.setAttribute('stroke-width', '1');
+  crucifixGroup.appendChild(crossH);
+
+  svg.appendChild(crucifixGroup);
+
+  // Draw all beads (skip index 0 which is crucifix)
+  for (let i = 1; i < beadPositions.length; i++) {
+    const bp = beadPositions[i];
+    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    circle.setAttribute('cx', bp.x);
+    circle.setAttribute('cy', bp.y);
+    circle.setAttribute('r', bp.r);
+    circle.setAttribute('fill', '#EDE5D4');
+    circle.setAttribute('stroke', bp.type === 'of' ? '#B8941F' : '#C9BEA8');
+    circle.setAttribute('stroke-width', bp.type === 'of' ? '1.5' : '1.2');
+    circle.style.cursor = 'pointer';
+    circle.style.transition = 'all 0.2s';
+    circle.classList.add('rosary-bead');
+    circle.dataset.type = bp.type;
+    circle.dataset.beadIndex = i;
+
+    // Find the first step that maps to this bead
+    const stepIdx = stepToBeadMap.indexOf(i);
+    if (stepIdx !== -1) {
+      circle.onclick = () => tapBead(stepIdx);
+    }
+
+    svg.appendChild(circle);
+  }
+}
+
+
+function endRosary() {
+  document.getElementById('mystery-selector-view').style.display = 'block';
+  document.getElementById('rosary-praying-view').classList.remove('active');
+  document.getElementById('rosary-completion').classList.remove('active');
+}
+
+// ======= DAILY READINGS INTEGRATION =======
+
+// ─── Configuration ───
+// Sign up at https://scripture.api.bible/ and paste your key below
+const API_BIBLE_KEY = '3U_C0kON4WzfiSjfY65Y3';
+
+// ─── Layer 2: NABRE JSON Dataset (Primary) ───
+// Source: https://github.com/nirmalben/bible-nabre-json-dataset
+// Per-book JSON files served via jsDelivr CDN (fast, free, no key, no rate limits)
+// Structure: { book, chapters: [{ chapter, verses: [{ verse, text }] }] }
+// FALLBACK: API.Bible WEB Catholic edition if NABRE book file fails
+const NABRE_CDN_BASE = 'https://cdn.jsdelivr.net/gh/nirmalben/bible-nabre-json-dataset@master/generated_data/books';
+const API_BIBLE_FALLBACK_ID = '9879dbb7cfe39e4d-04';
+let bibleVersionName = 'NABRE';
+
+// Cache for loaded book JSON (avoids re-fetching the same book)
+const bookDataCache = {};
+
+// ─── Lectionary Reference → NABRE Book Filename Mapping ───
+// Catholic Readings API returns names like "1 Peter", "Acts", "Psalm"
+// The NABRE dataset files are named like "1 Peter.json", "Acts.json", "Psalms.json"
+const BOOK_FILENAME_MAP = {
+  // Direct matches (most books match exactly)
+  'genesis':'Genesis','exodus':'Exodus','leviticus':'Leviticus','numbers':'Numbers',
+  'deuteronomy':'Deuteronomy','joshua':'Joshua','judges':'Judges','ruth':'Ruth',
+  '1 samuel':'1 Samuel','2 samuel':'2 Samuel','1 kings':'1 Kings','2 kings':'2 Kings',
+  '1 chronicles':'1 Chronicles','2 chronicles':'2 Chronicles','ezra':'Ezra','nehemiah':'Nehemiah',
+  'tobit':'Tobit','judith':'Judith','esther':'Esther',
+  '1 maccabees':'1 Maccabees','2 maccabees':'2 Maccabees',
+  'job':'Job','psalms':'Psalms','psalm':'Psalms','proverbs':'Proverbs',
+  'ecclesiastes':'Ecclesiastes','song of songs':'Song of Songs',
+  'wisdom':'Wisdom','sirach':'Sirach',
+  'isaiah':'Isaiah','jeremiah':'Jeremiah','lamentations':'Lamentations',
+  'baruch':'Baruch','ezekiel':'Ezekiel','daniel':'Daniel',
+  'hosea':'Hosea','joel':'Joel','amos':'Amos','obadiah':'Obadiah',
+  'jonah':'Jonah','micah':'Micah','nahum':'Nahum','habakkuk':'Habakkuk',
+  'zephaniah':'Zephaniah','haggai':'Haggai','zechariah':'Zechariah','malachi':'Malachi',
+  'matthew':'Matthew','mark':'Mark','luke':'Luke','john':'John',
+  'acts':'Acts','romans':'Romans',
+  '1 corinthians':'1 Corinthians','2 corinthians':'2 Corinthians',
+  'galatians':'Galatians','ephesians':'Ephesians','philippians':'Philippians',
+  'colossians':'Colossians','1 thessalonians':'1 Thessalonians','2 thessalonians':'2 Thessalonians',
+  '1 timothy':'1 Timothy','2 timothy':'2 Timothy','titus':'Titus','philemon':'Philemon',
+  'hebrews':'Hebrews','james':'James',
+  '1 peter':'1 Peter','2 peter':'2 Peter',
+  '1 john':'1 John','2 john':'2 John','3 john':'3 John',
+  'jude':'Jude','revelation':'Revelation',
+  // Common USCCB lectionary abbreviations
+  'gn':'Genesis','ex':'Exodus','lv':'Leviticus','nm':'Numbers','dt':'Deuteronomy',
+  'jos':'Joshua','jgs':'Judges','ru':'Ruth','1 sm':'1 Samuel','2 sm':'2 Samuel',
+  '1 kgs':'1 Kings','2 kgs':'2 Kings','1 chr':'1 Chronicles','2 chr':'2 Chronicles',
+  'ezr':'Ezra','neh':'Nehemiah','tb':'Tobit','jdt':'Judith','est':'Esther',
+  '1 mc':'1 Maccabees','2 mc':'2 Maccabees','jb':'Job',
+  'ps':'Psalms','prv':'Proverbs','eccl':'Ecclesiastes','sg':'Song of Songs',
+  'wis':'Wisdom','sir':'Sirach','is':'Isaiah','jer':'Jeremiah','lam':'Lamentations',
+  'bar':'Baruch','ez':'Ezekiel','dn':'Daniel','hos':'Hosea','jl':'Joel','am':'Amos',
+  'ob':'Obadiah','jon':'Jonah','mi':'Micah','na':'Nahum','hb':'Habakkuk',
+  'zep':'Zephaniah','hg':'Haggai','zec':'Zechariah','mal':'Malachi',
+  'mt':'Matthew','mk':'Mark','lk':'Luke','jn':'John',
+  'acts':'Acts','rom':'Romans','1 cor':'1 Corinthians','2 cor':'2 Corinthians',
+  'gal':'Galatians','eph':'Ephesians','phil':'Philippians','col':'Colossians',
+  '1 thes':'1 Thessalonians','2 thes':'2 Thessalonians',
+  '1 tm':'1 Timothy','2 tm':'2 Timothy','ti':'Titus','phlm':'Philemon',
+  'heb':'Hebrews','jas':'James','1 pt':'1 Peter','2 pt':'2 Peter',
+  '1 jn':'1 John','2 jn':'2 John','3 jn':'3 John','jude':'Jude','rv':'Revelation'
+};
+
+// Also keep OSIS codes for API.Bible fallback
+const BOOK_MAP = {
+  'genesis':'GEN','exodus':'EXO','leviticus':'LEV','numbers':'NUM','deuteronomy':'DEU',
+  'joshua':'JOS','judges':'JDG','ruth':'RUT','1 samuel':'1SA','2 samuel':'2SA',
+  '1 kings':'1KI','2 kings':'2KI','1 chronicles':'1CH','2 chronicles':'2CH',
+  'ezra':'EZR','nehemiah':'NEH','tobit':'TOB','judith':'JDT','esther':'EST',
+  '1 maccabees':'1MA','2 maccabees':'2MA','job':'JOB','psalms':'PSA','psalm':'PSA',
+  'proverbs':'PRO','ecclesiastes':'ECC','song of songs':'SNG','wisdom':'WIS',
+  'sirach':'SIR','isaiah':'ISA','jeremiah':'JER','lamentations':'LAM',
+  'baruch':'BAR','ezekiel':'EZK','daniel':'DAN','hosea':'HOS','joel':'JOL',
+  'amos':'AMO','obadiah':'OBA','jonah':'JON','micah':'MIC','nahum':'NAM',
+  'habakkuk':'HAB','zephaniah':'ZEP','haggai':'HAG','zechariah':'ZEC','malachi':'MAL',
+  'matthew':'MAT','mark':'MRK','luke':'LUK','john':'JHN',
+  'acts':'ACT','romans':'ROM','1 corinthians':'1CO','2 corinthians':'2CO',
+  'galatians':'GAL','ephesians':'EPH','philippians':'PHP','colossians':'COL',
+  '1 thessalonians':'1TH','2 thessalonians':'2TH','1 timothy':'1TI','2 timothy':'2TI',
+  'titus':'TIT','philemon':'PHM','hebrews':'HEB','james':'JAS',
+  '1 peter':'1PE','2 peter':'2PE','1 john':'1JN','2 john':'2JN','3 john':'3JN',
+  'jude':'JUD','revelation':'REV',
+  'gn':'GEN','ex':'EXO','lv':'LEV','nm':'NUM','dt':'DEU','jos':'JOS','jgs':'JDG',
+  'ru':'RUT','1 sm':'1SA','2 sm':'2SA','1 kgs':'1KI','2 kgs':'2KI','1 chr':'1CH',
+  '2 chr':'2CH','ezr':'EZR','neh':'NEH','tb':'TOB','jdt':'JDT','est':'EST',
+  '1 mc':'1MA','2 mc':'2MA','jb':'JOB','ps':'PSA','prv':'PRO','eccl':'ECC',
+  'sg':'SNG','wis':'WIS','sir':'SIR','is':'ISA','jer':'JER','lam':'LAM',
+  'bar':'BAR','ez':'EZK','dn':'DAN','hos':'HOS','jl':'JOL','am':'AMO',
+  'ob':'OBA','jon':'JON','mi':'MIC','na':'NAM','hb':'HAB','zep':'ZEP',
+  'hg':'HAG','zec':'ZEC','mal':'MAL','mt':'MAT','mk':'MRK','lk':'LUK',
+  'jn':'JHN','acts':'ACT','rom':'ROM','1 cor':'1CO','2 cor':'2CO',
+  'gal':'GAL','eph':'EPH','phil':'PHP','col':'COL','1 thes':'1TH','2 thes':'2TH',
+  '1 tm':'1TI','2 tm':'2TI','ti':'TIT','phlm':'PHM','heb':'HEB','jas':'JAS',
+  '1 pt':'1PE','2 pt':'2PE','1 jn':'1JN','2 jn':'2JN','3 jn':'3JN',
+  'jude':'JUD','rv':'REV'
+};
+
+// ─── State ───
+let currentViewingDate = new Date();
+let readingsCache = {};
+
+// ─── Reference Parser ───
+// Converts "John 14:15-21" or "1 Peter 3:15-18" → "JHN.14.15-JHN.14.21"
+function parseReference(ref) {
+  if (!ref) return null;
+  // Clean up — remove 'a','b','c' suffixes on verse numbers, remove extra spaces
+  let clean = ref.trim().replace(/(\d+)[abc]/g, '$1');
+
+  // Match: "Book Chapter:Verse-Verse" or "Book Chapter:Verse"
+  // Handles numbered books like "1 Peter" and multi-word names like "Song of Songs"
+  const match = clean.match(/^(.+?)\s+(\d+):(.+)$/);
+  if (!match) {
+    // Might be a whole chapter reference like "Psalm 23"
+    const chapterMatch = clean.match(/^(.+?)\s+(\d+)$/);
+    if (chapterMatch) {
+      const code = lookupBookCode(chapterMatch[1]);
+      if (code) return `${code}.${chapterMatch[2]}`;
+    }
+    return null;
+  }
+
+  const bookName = match[1];
+  const chapter = match[2];
+  const versePart = match[3];
+  const code = lookupBookCode(bookName);
+  if (!code) return null;
+
+  // Handle comma-separated sections: "1-3, 4-5, 6-7" → use the full range start–end
+  const allVerseNums = versePart.match(/\d+/g);
+  if (!allVerseNums || allVerseNums.length === 0) return `${code}.${chapter}`;
+
+  const firstVerse = allVerseNums[0];
+  const lastVerse = allVerseNums[allVerseNums.length - 1];
+
+  if (firstVerse === lastVerse) {
+    return `${code}.${chapter}.${firstVerse}`;
+  }
+  return `${code}.${chapter}.${firstVerse}-${code}.${chapter}.${lastVerse}`;
+}
+
+function lookupBookCode(name) {
+  const normalized = name.trim().toLowerCase();
+  if (BOOK_MAP[normalized]) return BOOK_MAP[normalized];
+  // Try partial match
+  for (const [key, val] of Object.entries(BOOK_MAP)) {
+    if (normalized.startsWith(key) || key.startsWith(normalized)) return val;
+  }
+  return null;
+}
+
+// ─── Date Helpers ───
+function formatDateForAPI(date) {
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${mm}-${dd}`;
+}
+
+function formatDateForDisplay(date) {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${days[date.getDay()]}, ${months[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
+}
+
+function getCacheKey(date) {
+  return `${date.getFullYear()}-${formatDateForAPI(date)}`;
+}
+
+// ─── Fetch Catholic Daily Readings (Layer 1) ───
+async function fetchLectionary(date) {
+  const key = getCacheKey(date);
+  if (readingsCache[key]) return readingsCache[key];
+
+  const year = date.getFullYear();
+  const mmdd = formatDateForAPI(date);
+  const url = `https://cpbjr.github.io/catholic-readings-api/readings/${year}/${mmdd}.json`;
+
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Lectionary data not available for this date (${res.status})`);
+  const data = await res.json();
+  readingsCache[key] = data;
+  return data;
+}
+
+// ─── Fetch Scripture Text (Layer 2) ───
+// PRIMARY: NABRE JSON dataset from GitHub via jsDelivr CDN
+// FALLBACK: API.Bible WEB Catholic
+
+// Parse a lectionary reference into segments that can span chapters
+// Examples:
+//   "John 14:15-21"           → [{ chapter:14, start:15, end:21 }]
+//   "Acts 17:15, 22—18:1"    → [{ chapter:17, start:15, end:15 }, { chapter:17, start:22, end:99 }, { chapter:18, start:1, end:1 }]
+//   "Psalm 66:1-3, 4-5, 6-7" → [{ chapter:66, start:1, end:7 }]
+//   "Romans 10:9-10"          → [{ chapter:10, start:9, end:10 }]
+//   "1 Peter 3:15-18"         → [{ chapter:3, start:15, end:18 }]
+function parseLectionaryRef(ref) {
+  if (!ref) return null;
+  // Normalize dashes: em-dash, en-dash, minus → standard hyphen
+  let clean = ref.trim()
+    .replace(/\u2014/g, '-')  // em-dash —
+    .replace(/\u2013/g, '-')  // en-dash –
+    .replace(/(\d+)[abc]/g, '$1'); // remove verse letter suffixes
+
+  // Extract book name: everything before the first chapter:verse pattern
+  // Handles "1 Peter 3:15-18", "Song of Songs 2:8-14", "Acts 17:15, 22-18:1"
+  const bookMatch = clean.match(/^(.+?)\s+(\d+[\s:].*)$/);
+  if (!bookMatch) {
+    // Whole chapter: "Psalm 23"
+    const chMatch = clean.match(/^(.+?)\s+(\d+)$/);
+    if (chMatch) return { bookName: chMatch[1].trim(), segments: [{ chapter: parseInt(chMatch[2]), start: null, end: null }] };
+    return null;
+  }
+
+  const bookName = bookMatch[1].trim();
+  const rangePart = bookMatch[2].trim(); // e.g. "17:15, 22-18:1" or "14:15-21"
+
+  // Split on comma to get individual pieces, then parse each
+  const segments = [];
+  const pieces = rangePart.split(/,\s*/);
+
+  let currentChapter = null;
+
+  for (const piece of pieces) {
+    const trimmed = piece.trim();
+    if (!trimmed) continue;
+
+    // Check for cross-chapter range: "17:22-18:1" or "3:15-4:6"
+    const crossChapterMatch = trimmed.match(/^(\d+):(\d+)\s*-\s*(\d+):(\d+)$/);
+    if (crossChapterMatch) {
+      const ch1 = parseInt(crossChapterMatch[1]);
+      const v1 = parseInt(crossChapterMatch[2]);
+      const ch2 = parseInt(crossChapterMatch[3]);
+      const v2 = parseInt(crossChapterMatch[4]);
+      currentChapter = ch2;
+
+      if (ch1 === ch2) {
+        segments.push({ chapter: ch1, start: v1, end: v2 });
+      } else {
+        // First chapter: from v1 to end of chapter (use 999 as sentinel)
+        segments.push({ chapter: ch1, start: v1, end: 999 });
+        // Middle chapters (full)
+        for (let c = ch1 + 1; c < ch2; c++) {
+          segments.push({ chapter: c, start: null, end: null });
+        }
+        // Last chapter: from start to v2
+        segments.push({ chapter: ch2, start: 1, end: v2 });
+      }
+      continue;
+    }
+
+    // Check for "Chapter:Verse-Verse" e.g. "17:15" or "14:15-21"
+    const chapterVerseMatch = trimmed.match(/^(\d+):(\d+)(?:\s*-\s*(\d+))?$/);
+    if (chapterVerseMatch) {
+      const ch = parseInt(chapterVerseMatch[1]);
+      const vStart = parseInt(chapterVerseMatch[2]);
+      const vEnd = chapterVerseMatch[3] ? parseInt(chapterVerseMatch[3]) : vStart;
+      currentChapter = ch;
+      segments.push({ chapter: ch, start: vStart, end: vEnd });
+      continue;
+    }
+
+    // Check for continuation in same chapter: just "22-18:1" (cross-chapter from current)
+    const contCrossMatch = trimmed.match(/^(\d+)\s*-\s*(\d+):(\d+)$/);
+    if (contCrossMatch && currentChapter !== null) {
+      const vStart = parseInt(contCrossMatch[1]);
+      const ch2 = parseInt(contCrossMatch[2]);
+      const v2 = parseInt(contCrossMatch[3]);
+      // From currentChapter:vStart to ch2:v2
+      segments.push({ chapter: currentChapter, start: vStart, end: 999 });
+      for (let c = currentChapter + 1; c < ch2; c++) {
+        segments.push({ chapter: c, start: null, end: null });
+      }
+      segments.push({ chapter: ch2, start: 1, end: v2 });
+      currentChapter = ch2;
+      continue;
+    }
+
+    // Just a verse number or verse range in the current chapter: "22" or "15-18"
+    const verseOnlyMatch = trimmed.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+    if (verseOnlyMatch && currentChapter !== null) {
+      const vStart = parseInt(verseOnlyMatch[1]);
+      const vEnd = verseOnlyMatch[2] ? parseInt(verseOnlyMatch[2]) : vStart;
+      segments.push({ chapter: currentChapter, start: vStart, end: vEnd });
+      continue;
+    }
+  }
+
+  if (segments.length === 0) return null;
+  return { bookName, segments };
+}
+
+// Look up the NABRE JSON filename for a book name
+function getBookFilename(bookName) {
+  const normalized = bookName.trim().toLowerCase();
+  if (BOOK_FILENAME_MAP[normalized]) return BOOK_FILENAME_MAP[normalized];
+  // Partial match
+  for (const [key, val] of Object.entries(BOOK_FILENAME_MAP)) {
+    if (normalized.startsWith(key) || key.startsWith(normalized)) return val;
+  }
+  // Title-case fallback (e.g. "Daniel" → "Daniel")
+  return bookName.trim().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+
+// Fetch a book's full JSON and cache it
+async function fetchBookData(bookFilename) {
+  if (bookDataCache[bookFilename]) return bookDataCache[bookFilename];
+
+  const url = `${NABRE_CDN_BASE}/${encodeURIComponent(bookFilename)}.json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Book not found: ${bookFilename} (${res.status})`);
+  const data = await res.json();
+  bookDataCache[bookFilename] = data;
+  return data;
+}
+
+// Extract verses from a book for multiple segments, tagging each with its chapter
+function extractVersesMulti(bookData, segments) {
+  const allVerses = [];
+
+  for (const seg of segments) {
+    const chapterData = bookData.chapters.find(c => c.chapter === seg.chapter);
+    if (!chapterData) continue;
+
+    let verses = chapterData.verses;
+    if (seg.start !== null && seg.end !== null) {
+      verses = verses.filter(v => v.verse >= seg.start && v.verse <= seg.end);
+    } else if (seg.start !== null) {
+      verses = verses.filter(v => v.verse >= seg.start);
+    }
+    // Tag each verse with its chapter number for cross-chapter rendering
+    allVerses.push(...verses.map(v => ({ ...v, chapter: seg.chapter })));
+  }
+
+  return allVerses.length > 0 ? allVerses : null;
+}
+
+// Primary: Fetch from NABRE JSON dataset
+async function fetchFromNABRE(humanRef) {
+  const parsed = parseLectionaryRef(humanRef);
+  if (!parsed) return null;
+
+  try {
+    const bookFilename = getBookFilename(parsed.bookName);
+    const bookData = await fetchBookData(bookFilename);
+    const verses = extractVersesMulti(bookData, parsed.segments);
+    if (!verses) return null;
+
+    // Build HTML with verse numbers
+    let html = '';
+    let lastChapter = null;
+    for (const v of verses) {
+      // If we have cross-chapter content, show chapter transitions
+      if (v.chapter !== undefined && v.chapter !== lastChapter && lastChapter !== null) {
+        html += `</p><p>`;
+      }
+      lastChapter = v.chapter;
+      html += `<sup style="color:var(--gold); font-size:11px; font-weight:500; margin-right:2px;">${v.verse}</sup>${v.text} `;
+    }
+
+    return {
+      content: `<p>${html.trim()}</p>`,
+      version: 'NABRE'
+    };
+  } catch(e) {
+    console.warn('NABRE JSON fetch failed for', humanRef, e);
+    return null;
+  }
+}
+
+// Fallback: API.Bible WEB Catholic
+async function fetchFromApiBible(osisRef) {
+  if (!API_BIBLE_KEY) return null;
+
+  try {
+    const url = `https://api.scripture.api.bible/v1/bibles/${API_BIBLE_FALLBACK_ID}/passages/${osisRef}?content-type=html&include-notes=false&include-titles=true&include-chapter-numbers=false&include-verse-numbers=true`;
+
+    const res = await fetch(url, {
+      headers: { 'api-key': API_BIBLE_KEY }
+    });
+
+    if (!res.ok) return null;
+    const json = await res.json();
+
+    // FUMS tracking (required by API.Bible fair use policy)
+    if (json.meta && json.meta.fumsId && typeof _BAPI !== 'undefined') {
+      try { _BAPI.t(json.meta.fumsId); } catch(e) { /* silent */ }
+    }
+
+    if (!json.data || !json.data.content) return null;
+
+    return {
+      content: json.data.content,
+      version: 'WEB (Catholic)'
+    };
+  } catch(e) {
+    return null;
+  }
+}
+
+// Main fetch: NABRE JSON first → API.Bible WEB Catholic fallback
+async function fetchPassage(humanRef, osisRef) {
+  // Try NABRE JSON dataset first
+  const nabreResult = await fetchFromNABRE(humanRef);
+  if (nabreResult) {
+    bibleVersionName = nabreResult.version;
+    return nabreResult;
+  }
+
+  // Fallback to API.Bible WEB Catholic
+  if (osisRef) {
+    const abResult = await fetchFromApiBible(osisRef);
+    if (abResult) {
+      bibleVersionName = abResult.version;
+      return abResult;
+    }
+  }
+
+  return null;
+}
+
+// ─── Render Readings ───
+async function loadReadingsForDate(date) {
+  const loadingEl = document.getElementById('gospel-loading');
+  const contentEl = document.getElementById('gospel-readings-content');
+  const dayLabel = document.getElementById('gospel-day-label');
+  const mainTitle = document.getElementById('gospel-main-title');
+  const mainRef = document.getElementById('gospel-scripture-ref');
+
+  // Show loading
+  loadingEl.style.display = 'block';
+  contentEl.style.display = 'none';
+
+  try {
+    const lectionary = await fetchLectionary(date);
+    const readings = lectionary.readings;
+    const season = lectionary.season || 'Ordinary Time';
+    const dayStr = formatDateForDisplay(date);
+
+    // Update header
+    dayLabel.textContent = `✦  ${dayStr} · ${season}`;
+    mainTitle.textContent = 'Daily Mass Readings';
+    mainRef.textContent = readings.gospel || '';
+
+    // Update home screen
+    document.getElementById('home-season-label').textContent =
+      `${date.toLocaleDateString('en-US',{weekday:'long'})}, ${season}`;
+    document.getElementById('home-gospel-title').textContent = readings.gospel || 'Today\'s Readings';
+    document.getElementById('home-gospel-ref').textContent = readings.gospel || '';
+    document.getElementById('home-gospel-excerpt').textContent = '';
+
+    // Update status bar
+    document.getElementById('liturgical-status').textContent =
+      `${season} · ${date.toLocaleDateString('en-US',{weekday:'long'})}`;
+
+    // Build reading sections
+    const sections = [];
+    if (readings.firstReading) sections.push({ label: 'First Reading', ref: readings.firstReading, id: 'first' });
+    if (readings.psalm) sections.push({ label: 'Responsorial Psalm', ref: readings.psalm, id: 'psalm' });
+    if (readings.secondReading) sections.push({ label: 'Second Reading', ref: readings.secondReading, id: 'second' });
+    if (readings.gospel) sections.push({ label: 'Gospel', ref: readings.gospel, id: 'gospel-reading' });
+
+    // Build tabs
+    let tabsHtml = '<div class="reading-tabs">';
+    sections.forEach((s, i) => {
+      tabsHtml += `<button class="reading-tab${i === 0 ? ' active' : ''}" onclick="switchReadingTab('${s.id}')" id="tab-${s.id}">${s.label}</button>`;
+    });
+    tabsHtml += '</div>';
+
+    // Build section containers with initial "loading" text
+    let sectionsHtml = '';
+    sections.forEach((s, i) => {
+      sectionsHtml += `
+        <div class="reading-section${i === 0 ? ' active' : ''}" id="section-${s.id}">
+          <div class="reading-label">${s.label}</div>
+          <div class="reading-ref">${s.ref}</div>
+          <div class="reading-content" id="content-${s.id}">
+            <p style="color:var(--mist); font-style:italic;">Loading scripture text…</p>
+          </div>
+        </div>`;
+    });
+
+    // USCCB verification link
+    let usccbHtml = '';
+    if (lectionary.usccbLink) {
+      usccbHtml = `<a href="${lectionary.usccbLink}" target="_blank" rel="noopener" class="usccb-link">📄 &nbsp;Verify on USCCB.org →</a>`;
+    }
+    usccbHtml += `<div id="bible-version-label" style="font-size:11px; color:var(--mist); text-align:center; margin-top:8px; letter-spacing:0.04em;">Translation: <span id="version-name">${bibleVersionName}</span></div>`;
+
+    contentEl.innerHTML = tabsHtml + sectionsHtml + usccbHtml;
+
+    loadingEl.style.display = 'none';
+    contentEl.style.display = 'block';
+
+    // Now fetch actual scripture text for each section
+    // BibleGet (NABRE) first → API.Bible (WEB Catholic) fallback
+    for (const s of sections) {
+      const osisRef = parseReference(s.ref); // For API.Bible fallback
+      const contentDiv = document.getElementById(`content-${s.id}`);
+
+      try {
+        const passage = await fetchPassage(s.ref, osisRef);
+        if (passage && passage.content) {
+          contentDiv.innerHTML = passage.content;
+        } else {
+          contentDiv.innerHTML = `<p>${s.ref}</p><p style="color:var(--mist); font-size:14px; margin-top:8px;">Full text available at USCCB.org</p>`;
+        }
+      } catch (e) {
+        contentDiv.innerHTML = `<p>${s.ref}</p><p style="color:var(--mist); font-size:14px; margin-top:8px;">Could not load text. View on USCCB.org</p>`;
+      }
+    }
+
+    // After gospel loads, update home screen excerpt
+    const gospelContent = document.getElementById('content-gospel-reading');
+    if (gospelContent) {
+      const plainText = gospelContent.textContent || gospelContent.innerText;
+      if (plainText.length > 20) {
+        const excerpt = plainText.substring(0, 120).trim() + '…';
+        document.getElementById('home-gospel-excerpt').textContent = excerpt;
+      }
+    }
+
+    // Update version label with whichever version actually loaded
+    const versionLabel = document.getElementById('version-name');
+    if (versionLabel) versionLabel.textContent = bibleVersionName;
+
+  } catch (err) {
+    loadingEl.style.display = 'none';
+    contentEl.style.display = 'block';
+    contentEl.innerHTML = `
+      <div class="error-card">
+        <p>Readings for this date are not yet available.</p>
+        <p style="font-size:14px;">${err.message}</p>
+        <button class="retry-btn" onclick="loadReadingsForDate(currentViewingDate)">Try Again</button>
+      </div>`;
+
+    // Reset home screen to a graceful state
+    document.getElementById('home-season-label').textContent =
+      `${date.toLocaleDateString('en-US',{weekday:'long'})}, Ordinary Time`;
+    document.getElementById('home-gospel-title').textContent = 'Daily Readings';
+    document.getElementById('home-gospel-ref').textContent = '';
+    document.getElementById('home-gospel-excerpt').textContent = 'Tap to view today\'s readings';
+  }
+}
+
+// ─── Tab Switching ───
+function switchReadingTab(id) {
+  document.querySelectorAll('.reading-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.reading-section').forEach(s => s.classList.remove('active'));
+  const tab = document.getElementById(`tab-${id}`);
+  const section = document.getElementById(`section-${id}`);
+  if (tab) tab.classList.add('active');
+  if (section) section.classList.add('active');
+}
+
+// ─── Day Navigation ───
+function navigateDay(offset) {
+  const newDate = new Date(currentViewingDate);
+  newDate.setDate(newDate.getDate() + offset);
+  currentViewingDate = newDate;
+  loadReadingsForDate(currentViewingDate);
+}
+
+// ======= INIT =======
+document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+// Load today's readings on startup
+currentViewingDate = new Date();
+loadReadingsForDate(currentViewingDate);
+</script>
+</body>
+</html>
